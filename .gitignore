@@ -1,0 +1,4 @@
+data/rating.csv
+data/pivot_table.pkl
+.venv/
+__pycache__/
