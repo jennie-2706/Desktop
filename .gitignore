@@ -1,4 +1,7 @@
-data/rating.csv
-data/pivot_table.pkl
 .venv/
 __pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+data/pivot_table.pkl
+data/rating.csv

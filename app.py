@@ -133,7 +133,7 @@ st.markdown(
 # -----------------------------------
 anime = pd.read_csv("data/anime_cleaned.csv")
 
-pivot_table = joblib.load("data/pivot_table.pkl")
+anime_index = joblib.load("data/anime_index.pkl")
 
 anime_matrix = joblib.load("data/anime_matrix.pkl")
 
@@ -143,9 +143,7 @@ model = joblib.load("data/knn_model.pkl")
 # -----------------------------------
 # ANIME LIST
 # -----------------------------------
-anime_list = sorted(
-    pivot_table.index.tolist()
-)
+anime_list = sorted(anime_index)
 
 
 # -----------------------------------
@@ -153,7 +151,7 @@ anime_list = sorted(
 # -----------------------------------
 def recommend(anime_name):
 
-    query_index = pivot_table.index.get_loc(
+    query_index = anime_index.index(
         anime_name
     )
 
@@ -171,7 +169,7 @@ def recommend(anime_name):
         indices.flatten()[1:]
     ):
 
-        recommended_anime = pivot_table.index[i]
+        recommended_anime = anime_index[i]
 
         similarity = max(
             0,
